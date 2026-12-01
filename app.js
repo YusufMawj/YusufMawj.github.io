@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.1.2',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
+const VERSION='0.2.0',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- storage ---- */
 const DEF={theme:'system',lang:'ar',speed:'1',hist:true,autoplay:true,type:'all',source:'archive'};
@@ -130,10 +130,25 @@ const slim=()=>({src:cur.src,id:cur.id,title:cur.title,by:cur.by,kind:cur.kind,t
 $('#pbm').onclick=()=>{if(!cur)return;const b=store.get('bookmarks',[]);if(!b.some(x=>x.id===cur.id))b.unshift(slim());store.set('bookmarks',b);perr();$('#pbm').textContent=t('saved')+' ✓';setTimeout(()=>$('#pbm').textContent=t('bookmark'),1500)};
 $('#pq').onclick=()=>{if(!cur)return;const p=store.get('playlists',{});const n=Object.keys(p);if(!n.length){perr(S.lang==='ar'?'أنشئ قائمة أولًا من المكتبة.':'Create a playlist in Library first.');return}
  const name=prompt(n.join(' / '),n[0]);if(name&&p[name]){p[name].push(slim());store.set('playlists',p);$('#pq').textContent=t('added')+' ✓';setTimeout(()=>$('#pq').textContent=t('addq'),1500)}};
+/* ---- contact (links copied from https://linktr.ee/yusufezzat, none invented) ---- */
+const CONTACTS=[
+['WhatsApp','💬','https://api.whatsapp.com/send?phone=201020173243','#25D366'],
+['Email','✉️','mailto:yusuffezzat.g@gmail.com','#e5383b'],
+['Instagram','📷','https://instagram.com/Yusuffezzat.g','#E1306C'],
+['Facebook','👍','https://www.facebook.com/share/1B9RWwNfaY/','#1877F2'],
+['YouTube','▶️','https://youtube.com/@yusuffezzat.g?si=JspReiquLagtZkw-','#FF0000'],
+['TikTok','🎵','https://tiktok.com/@yusuffezzat.g','#69C9D0'],
+['X','✖️','https://x.com/yusuffezzat_g','#8899a6'],
+['Threads','🧵','https://www.threads.com/yusuffezzat.g','#999'],
+['Snapchat','👻','https://www.snapchat.com/add/yusufezzat.g?share_id=2BWuLem9ReE&locale=ar-AA','#FFFC00']];
+function pageContact(){view.innerHTML=`<div class="about"><h1>${t('ctitle')}</h1><p class="muted">${t('csub')}</p></div><div class="cgrid">`+
+ CONTACTS.map((c,i)=>`<div class="ccard" style="border-color:${c[3]}"><a href="${esc(c[2])}" ${c[2].startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}><span class="cic">${c[1]}</span><b>${esc(c[0])}</b></a><button data-ci="${i}">${t('ccopy')}</button></div>`).join('')+
+ `</div><p class="muted" style="text-align:center;margin-top:16px">${t('csrc')}</p>`;
+ view.querySelectorAll('[data-ci]').forEach(b=>b.onclick=async()=>{const u=CONTACTS[b.dataset.ci][2].replace(/^mailto:/,'');try{await navigator.clipboard.writeText(u);b.textContent=t('ccopied')}catch{prompt('',u)}setTimeout(()=>b.textContent=t('ccopy'),1500)})}
 /* ---- router ---- */
 function route(){const raw=location.hash.slice(1)||'/';const dc=x=>{try{return decodeURIComponent(x)}catch{return x}};const [,p,a0,b0]=raw.split('/');const a=a0&&dc(a0),b=b0&&dc(b0),h=dc(raw);
  document.querySelectorAll('.tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+(h.startsWith('/search')?'/':h)));
- ({'':pageHome,explore:pageExplore,library:pageLibrary,settings:pageSettings,about:pageAbout,search:()=>pageSearch(a,b)}[p||'']||pageHome)();}
+ ({'':pageHome,contact:pageContact,explore:pageExplore,library:pageLibrary,settings:pageSettings,about:pageAbout,search:()=>pageSearch(a,b)}[p||'']||pageHome)();}
 $('#searchForm').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)};
 $('#q').oninput=async e=>{const v=e.target.value.toLowerCase();$('#sugg').innerHTML=store.get('shist',[]).filter(x=>x.toLowerCase().includes(v)).slice(0,6).map(x=>`<option value="${esc(x)}">`).join('')};
 addEventListener('hashchange',route);applyI18n();route();
