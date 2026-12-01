@@ -1,6 +1,6 @@
 const I18N={
 ar:{search:"بحث",search_ph:"ابحث في الأرشيف المفتوح أو الصق رابط وسائط",minimize:"تصغير",close:"إغلاق",prev:"السابق",next:"التالي",speed:"السرعة",quality:"الملف",repeat:"تكرار",pip:"نافذة عائمة",bookmark:"حفظ",addq:"+ قائمة",
-home:"الرئيسية",explore:"استكشاف",library:"المكتبة",settings:"الإعدادات",about:"حول",
+home:"الرئيسية",explore:"استكشاف",library:"المكتبة",settings:"الإعدادات",about:"حول",contact:"تواصل",ctitle:"تواصل مع المهندس يوسف عزت",csub:"الروابط الرسمية المنشورة على Linktree. اضغط على أي بطاقة لفتح الحساب.",ccopy:"نسخ الرابط",ccopied:"تم النسخ ✓",csrc:"المصدر: linktr.ee/yusufezzat",
 recent:"شوهد مؤخرًا",continue:"متابعة المشاهدة",popular:"الأكثر تنزيلًا في الأرشيف",noitems:"لا شيء هنا بعد.",loading:"جارٍ التحميل…",
 all:"الكل",video:"فيديو",audio:"صوت",nores:"لا نتائج.",neterr:"تعذّر الاتصال بالمصدر. تأكد من الإنترنت وحاول مرة أخرى.",rate:"المصدر يحدّ الطلبات الآن. انتظر قليلًا ثم أعد المحاولة.",
 yt:"روابط يوتيوب غير مدعومة: YusufMawj لا يتصل بيوتيوب (شروطه لا تسمح بذلك). ابحث بالعنوان في الأرشيف المفتوح، أو الصق رابطًا مباشرًا لملف صوت أو فيديو (mp3, mp4, webm, ogg).",unsupported:"هذا الملف غير مدعوم في متصفحك. جرّب ملفًا آخر من القائمة.",badurl:"الرابط غير صالح. يجب أن يبدأ بـ https:// ويشير إلى ملف وسائط.",nostream:"لا يوجد ملف قابل للتشغيل في هذا العنصر.",
@@ -23,7 +23,7 @@ contribtext:"المشروع مفتوح المصدر على GitHub. الإبلا�
 repo:"مستودع الكود",privtext:"لا حسابات ولا تحليلات ولا تتبّع. السجل والمحفوظات والقوائم والإعدادات تُحفظ في localStorage على جهازك فقط. عند البحث أو التشغيل يتصل متصفحك مباشرة بـ archive.org الذي يرى طلباتك وفق سياسته. هذه ليست ضمانة خصوصية كاملة.",
 lic_app:"رخصة التطبيق",lic_third:"مكتبات الطرف الثالث",lic_none:"لا يستخدم YusufMawj أي مكتبات طرف ثالث. الواجهة بـ HTML وCSS وJavaScript عادية.",lic_content:"المحتوى: كل عنصر يعرض رخصته كما يصرّح بها صاحبه في Internet Archive، ولا نضيف تراخيص من عندنا."},
 en:{search:"Search",search_ph:"Search the open archive or paste a media URL",minimize:"Minimize",close:"Close",prev:"Previous",next:"Next",speed:"Speed",quality:"File",repeat:"Repeat",pip:"Floating window",bookmark:"Save",addq:"+ Queue",
-home:"Home",explore:"Explore",library:"Library",settings:"Settings",about:"About",
+home:"Home",explore:"Explore",library:"Library",settings:"Settings",about:"About",contact:"Contact",ctitle:"Connect with Yusuf Ezzat",csub:"Official links published on Linktree. Tap a card to open the account.",ccopy:"Copy link",ccopied:"Copied ✓",csrc:"Source: linktr.ee/yusufezzat",
 recent:"Recently watched",continue:"Continue watching",popular:"Most downloaded on the Archive",noitems:"Nothing here yet.",loading:"Loading…",
 all:"All",video:"Video",audio:"Audio",nores:"No results.",neterr:"Could not reach the source. Check your connection and try again.",rate:"The source is rate limiting right now. Wait a moment and retry.",
 yt:"YouTube links are not supported: YusufMawj does not connect to YouTube (its terms do not allow it). Search by title in the open archive, or paste a direct link to an audio or video file (mp3, mp4, webm, ogg).",unsupported:"Your browser can't play this file. Try another file from the list.",badurl:"Invalid link. It must start with https:// and point to a media file.",nostream:"This item has no playable file.",
