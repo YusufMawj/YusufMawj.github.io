@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YusufMawj</title>
+<meta name="theme-color" content="#e5383b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><b>YusufMawj</b></div>
+  <form id="searchForm" role="search"><input id="q" type="search" autocomplete="off" list="sugg" data-i18n-ph="search_ph"><datalist id="sugg"></datalist><button data-i18n="search">بحث</button></form>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="player" class="player" hidden>
+  <div class="pbar"><b id="ptitle"></b><span><button id="pmini" data-i18n-title="minimize">▾</button><button id="pclose" data-i18n-title="close">✕</button></span></div>
+  <div id="pmedia"></div>
+  <div class="pctl">
+    <button id="pprev" data-i18n-title="prev">⏮</button><button id="pnext" data-i18n-title="next">⏭</button>
+    <label><span data-i18n="speed">السرعة</span> <select id="pspeed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+    <label><span data-i18n="quality">الصيغة</span> <select id="pfile"></select></label>
+    <button id="ploop" data-i18n="repeat">تكرار</button>
+    <button id="ppip" data-i18n="pip">نافذة عائمة</button>
+    <button id="pbm" data-i18n="bookmark">حفظ</button>
+    <button id="pq" data-i18n="addq">+ قائمة</button>
+  </div>
+  <div id="perr" class="err" hidden></div>
+</div>
+<nav class="tabs">
+  <a href="#/" data-i18n="home">الرئيسية</a><a href="#/explore" data-i18n="explore">استكشاف</a><a href="#/library" data-i18n="library">المكتبة</a><a href="#/settings" data-i18n="settings">الإعدادات</a><a href="#/about" data-i18n="about">حول</a>
+</nav>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
