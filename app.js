@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.1.1',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
+const VERSION='0.1.2',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- storage ---- */
 const DEF={theme:'system',lang:'ar',speed:'1',hist:true,autoplay:true,type:'all',source:'archive'};
@@ -20,7 +20,7 @@ async function getJSON(u){let r;try{r=await fetch(u)}catch{throw new Error('net'
 const sources={
  archive:{name:'Internet Archive',
   async search(q,{type='all',page=1}={}){const mt=type==='video'?'movies':type==='audio'?'audio':'(movies OR audio)';
-   const qq=`(${q.replace(/[()"]/g,' ')}) AND mediatype:${mt}`;
+   const clean=q.replace(/[()"\\:\/\[\]{}^~*?!+\-&|]/g,' ').replace(/\s+/g,' ').trim()||'a';const qq=`(${clean}) AND mediatype:${mt}`;
    return this._q(qq,'',page)},
   async trending(type='all'){const mt=type==='video'?'movies':type==='audio'?'audio':'(movies OR audio)';return this._q(`mediatype:${mt}`,'downloads desc',1)},
   async category(c,type){return this._q(`subject:"${c.replace(/"/g,'')}" AND mediatype:(movies OR audio)`,'downloads desc',1)},
@@ -50,6 +50,7 @@ async function pageHome(){
  try{const r=await sources.archive.trending(S.type);if(location.hash.length>2)return;$('#pop').outerHTML=grid(r)}catch(e){$('#pop').outerHTML=`<div class="err">${errMsg(e)} <button onclick="route()">↻</button></div>`}}
 let curQ='',curType=null;
 async function pageSearch(q,type){curQ=q;type=type||S.type;
+ if(/^https?:\/\/([^\/]+\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(q)){view.innerHTML=`<div class="err">${t('yt')}</div>`;return}
  if(/^https?:\/\//i.test(q)){if(!validMediaUrl(q)){view.innerHTML=`<div class="err">${t('badurl')}</div>`;return}
   const it={src:'direct',id:q,title:q.split('/').pop()||q,kind:/\.(mp3|ogg|oga|m4a|flac|opus|wav)/i.test(q)?'audio':'video'};queue=[it];return play(it,0)}
  if(S.hist){const sh=store.get('shist',[]).filter(x=>x!==q);sh.unshift(q);store.set('shist',sh.slice(0,30))}
@@ -130,7 +131,7 @@ $('#pbm').onclick=()=>{if(!cur)return;const b=store.get('bookmarks',[]);if(!b.so
 $('#pq').onclick=()=>{if(!cur)return;const p=store.get('playlists',{});const n=Object.keys(p);if(!n.length){perr(S.lang==='ar'?'أنشئ قائمة أولًا من المكتبة.':'Create a playlist in Library first.');return}
  const name=prompt(n.join(' / '),n[0]);if(name&&p[name]){p[name].push(slim());store.set('playlists',p);$('#pq').textContent=t('added')+' ✓';setTimeout(()=>$('#pq').textContent=t('addq'),1500)}};
 /* ---- router ---- */
-function route(){const h=decodeURIComponent(location.hash.slice(1))||'/';const [,p,a,b]=h.split('/');
+function route(){const raw=location.hash.slice(1)||'/';const dc=x=>{try{return decodeURIComponent(x)}catch{return x}};const [,p,a0,b0]=raw.split('/');const a=a0&&dc(a0),b=b0&&dc(b0),h=dc(raw);
  document.querySelectorAll('.tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+(h.startsWith('/search')?'/':h)));
  ({'':pageHome,explore:pageExplore,library:pageLibrary,settings:pageSettings,about:pageAbout,search:()=>pageSearch(a,b)}[p||'']||pageHome)();}
 $('#searchForm').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)};
