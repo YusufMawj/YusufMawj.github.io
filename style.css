@@ -28,3 +28,8 @@ details{background:var(--card);border:1px solid var(--bd);border-radius:12px;pad
 .ccard{background:var(--card);border:1px solid var(--bd);border-top-width:4px;border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
 .ccard:hover{transform:translateY(-3px)}.ccard a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px;align-items:center}.cic{font-size:30px}
 .ccard button{font-size:12px}
+.cme{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:10px 26px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 0}
+.qm{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.qmbox{background:var(--card);border-radius:18px 18px 0 0;padding:16px;width:min(420px,100%);display:flex;flex-direction:column;gap:10px}
+.qmi{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--bd);border-radius:12px;color:inherit;text-decoration:none;font-weight:600}
+.cfoot{text-align:center;margin:18px 0 70px;font-size:13px}
