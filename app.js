@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.1.0',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
+const VERSION='0.1.1',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- storage ---- */
 const DEF={theme:'system',lang:'ar',speed:'1',hist:true,autoplay:true,type:'all',source:'archive'};
@@ -24,7 +24,7 @@ const sources={
    return this._q(qq,'',page)},
   async trending(type='all'){const mt=type==='video'?'movies':type==='audio'?'audio':'(movies OR audio)';return this._q(`mediatype:${mt}`,'downloads desc',1)},
   async category(c,type){return this._q(`subject:"${c.replace(/"/g,'')}" AND mediatype:(movies OR audio)`,'downloads desc',1)},
-  async _q(q,sort,page){const u=`${IA}/advancedsearch.php?q=${encodeURIComponent(q)}&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=mediatype&fl[]=downloads&rows=24&page=${page}&output=json`+(sort?`&sort[]=${encodeURIComponent(sort)}`:'');
+  async _q(q,sort,page){const u=`${IA}/advancedsearch.php?q=${encodeURIComponent(q+' AND -access-restricted-item:true')}&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=mediatype&fl[]=downloads&rows=24&page=${page}&output=json`+(sort?`&sort[]=${encodeURIComponent(sort)}`:'');
    const j=await getJSON(u);return j.response.docs.map(d=>({src:'archive',id:d.identifier,title:d.title||d.identifier,by:[].concat(d.creator||[]).join(', '),kind:d.mediatype==='audio'?'audio':'video',thumb:`${IA}/services/img/${encodeURIComponent(d.identifier)}`}))},
   async details(it){const j=await getJSON(`${IA}/metadata/${encodeURIComponent(it.id)}`);const m=j.metadata||{};
    const files=(j.files||[]).filter(f=>f.source!=='metadata'||true).map(f=>({name:f.name,ext:(f.name.split('.').pop()||'').toLowerCase(),size:+f.size||0,format:f.format})).filter(f=>EXT.video.includes(f.ext)||EXT.audio.includes(f.ext));
