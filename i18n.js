@@ -45,3 +45,7 @@ faqs:[["How do I use it?","Type a word in the search box (or paste a direct http
 contribtext:"The project is open source on GitHub. Bug reports, translations and improvements are welcome through Issues and Pull Requests.",
 repo:"Source code",privtext:"No accounts, analytics or tracking. History, bookmarks, playlists and settings live in localStorage on your device only. When you search or play, your browser talks directly to archive.org, which sees those requests under its own policy. This is not a guarantee of complete privacy.",
 lic_app:"App license",lic_third:"Third-party libraries",lic_none:"YusufMawj uses no third-party libraries. The UI is plain HTML, CSS and JavaScript.",lic_content:"Content: each item shows the license as declared by its uploader on the Internet Archive. We add none of our own."}};
+
+I18N.ar.iosinstall="لتثبيته كتطبيق على الآيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».";I18N.ar.iosok="تمام";
+I18N.en.iosinstall="To install on iPhone: tap the Share button in Safari, then \"Add to Home Screen\".";I18N.en.iosok="OK";
+I18N.ar.pipna="النافذة العائمة غير متاحة لهذا الملف أو المتصفح.";I18N.en.pipna="Floating window is unavailable for this file or browser.";
