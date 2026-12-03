@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='0.2.0',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
+const VERSION='0.3.0',REPO='https://github.com/YusufMawj/YusufMawj.github.io';
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---- storage ---- */
 const DEF={theme:'system',lang:'ar',speed:'1',hist:true,autoplay:true,type:'all',source:'archive'};
@@ -111,13 +111,16 @@ async function play(it,i=0){qi=i;P.hidden=false;P.classList.remove('mini');perr(
  if(S.hist){const h=store.get('history',[]).filter(x=>!(x.item.id===it.id&&x.item.src===it.src));h.unshift({item:{src:it.src,id:it.id,title:cur.title,by:cur.by,kind:it.kind,thumb:it.thumb},pos:0});store.set('history',h.slice(0,100))}
  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:cur.title,artist:cur.by||'YusufMawj',artwork:it.thumb?[{src:it.thumb}]:[]});
   navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1))}}
-function load(k,startAt){const s=cur.streams[k];const old=$('#pmedia small');const e=document.createElement(s.audio?'audio':'video');e.controls=true;e.playsInline=true;e.preload='metadata';e.src=s.url;
+function load(k,startAt){const s=cur.streams[k];const old=$('#pmedia small');const e=document.createElement(s.audio?'audio':'video');e.controls=true;e.playsInline=true;e.setAttribute('playsinline','');e.setAttribute('webkit-playsinline','');e.setAttribute('x-webkit-airplay','allow');e.preload='metadata';e.src=s.url;
  const hist=store.get('history',[]);const hh=hist.find(x=>x.item.id===cur.id);if(startAt==null&&hh&&hh.pos>10)e.currentTime=hh.pos;
  e.playbackRate=+S.speed;e.loop=$('#ploop').classList.contains('pri');
  e.onerror=()=>perr(t('unsupported'));e.onplaying=()=>perr();e.onended=()=>{if(!e.loop)step(1)};
  let last=0;e.ontimeupdate=()=>{if(S.hist&&e.currentTime-last>5){last=e.currentTime;const h=store.get('history',[]);const x=h.find(x=>x.item.id===cur.id);if(x){x.pos=e.currentTime;store.set('history',h)}}};
  $('#pmedia').innerHTML='';if(!s.audio&&false){}if(s.audio&&cur.thumb){const im=new Image();im.src=cur.thumb;im.alt='';$('#pmedia').append(im)}$('#pmedia').append(e);if(old)$('#pmedia').append(old);
- el=e;$('#pspeed').value=S.speed;if(S.autoplay)e.play().catch(()=>{});}
+ el=e;if('mediaSession' in navigator){const ms=navigator.mediaSession,h=(n,f)=>{try{ms.setActionHandler(n,f)}catch{}};
+  h('play',()=>e.play());h('pause',()=>e.pause());h('seekbackward',d=>{e.currentTime=Math.max(0,e.currentTime-((d&&d.seekOffset)||10))});h('seekforward',d=>{e.currentTime=Math.min(e.duration||1e9,e.currentTime+((d&&d.seekOffset)||10))});
+  h('seekto',d=>{if(d&&d.seekTime!=null)e.currentTime=d.seekTime});e.addEventListener('play',()=>{ms.playbackState='playing'});e.addEventListener('pause',()=>{ms.playbackState='paused'})}
+ $('#pspeed').value=S.speed;if(S.autoplay)e.play().catch(()=>{});}
 function step(d){const n=qi+d;if(n<0||n>=queue.length)return;play(queue[n],n)}
 $('#pfile').onchange=e=>{const t0=el?el.currentTime:0;load(+e.target.value,t0);el.addEventListener('loadedmetadata',()=>{el.currentTime=t0},{once:true})};
 $('#pspeed').onchange=e=>{if(el)el.playbackRate=+e.target.value};
@@ -125,7 +128,10 @@ $('#ploop').onclick=e=>{e.target.classList.toggle('pri');if(el)el.loop=e.target.
 $('#pnext').onclick=()=>step(1);$('#pprev').onclick=()=>step(-1);
 $('#pmini').onclick=()=>P.classList.toggle('mini');
 $('#pclose').onclick=()=>{if(el)el.pause();$('#pmedia').innerHTML='';P.hidden=true;el=null};
-$('#ppip').onclick=async()=>{try{if(!el||el.tagName!=='VIDEO'||!document.pictureInPictureEnabled)throw 0;document.pictureInPictureElement?await document.exitPictureInPicture():await el.requestPictureInPicture()}catch{perr(S.lang==='ar'?'النافذة العائمة غير متاحة لهذا الملف أو المتصفح.':'Floating window is unavailable for this file or browser.')}};
+$('#ppip').onclick=async()=>{try{if(!el||el.tagName!=='VIDEO')throw 0;
+ if(document.pictureInPictureEnabled&&el.requestPictureInPicture){document.pictureInPictureElement?await document.exitPictureInPicture():await el.requestPictureInPicture()}
+ else if(el.webkitSupportsPresentationMode&&el.webkitSupportsPresentationMode('picture-in-picture')){el.webkitSetPresentationMode(el.webkitPresentationMode==='picture-in-picture'?'inline':'picture-in-picture')}
+ else throw 0}catch{perr(t('pipna'))}};
 const slim=()=>({src:cur.src,id:cur.id,title:cur.title,by:cur.by,kind:cur.kind,thumb:cur.thumb});
 $('#pbm').onclick=()=>{if(!cur)return;const b=store.get('bookmarks',[]);if(!b.some(x=>x.id===cur.id))b.unshift(slim());store.set('bookmarks',b);perr();$('#pbm').textContent=t('saved')+' ✓';setTimeout(()=>$('#pbm').textContent=t('bookmark'),1500)};
 $('#pq').onclick=()=>{if(!cur)return;const p=store.get('playlists',{});const n=Object.keys(p);if(!n.length){perr(S.lang==='ar'?'أنشئ قائمة أولًا من المكتبة.':'Create a playlist in Library first.');return}
@@ -165,4 +171,9 @@ function route(){const raw=location.hash.slice(1)||'/';const dc=x=>{try{return d
 $('#searchForm').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/search/'+encodeURIComponent(q)};
 $('#q').oninput=async e=>{const v=e.target.value.toLowerCase();$('#sugg').innerHTML=store.get('shist',[]).filter(x=>x.toLowerCase().includes(v)).slice(0,6).map(x=>`<option value="${esc(x)}">`).join('')};
 addEventListener('hashchange',route);applyI18n();route();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* iOS Safari: one dismissible hint on how to install (hidden once installed / in standalone mode) */
+(()=>{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(!ios||navigator.standalone||matchMedia('(display-mode:standalone)').matches||store.get('iosHint',false))return;
+ const b=document.createElement('div');b.className='iosbar';b.innerHTML=`<span>${t('iosinstall')}</span><button class="pri" type="button">${t('iosok')}</button>`;
+ b.querySelector('button').onclick=()=>{store.set('iosHint',true);b.remove()};document.querySelector('.top').after(b)})();
