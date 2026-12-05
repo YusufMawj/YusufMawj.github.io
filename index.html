@@ -34,7 +34,7 @@
 </header>
 <main id="view" tabindex="-1"></main>
 <div id="player" class="player" hidden>
-  <div class="pbar"><b id="ptitle"></b><span><button id="pmini" data-i18n-title="minimize">▾</button><button id="pclose" data-i18n-title="close">✕</button></span></div>
+  <div class="pbar"><b id="ptitle"></b><span><button id="pplay" type="button" aria-label="play">▶</button><button id="pmini" data-i18n-title="minimize">▾</button><button id="pclose" data-i18n-title="close">✕</button></span></div>
   <div id="pmedia"></div>
   <div class="pctl">
     <button id="pprev" data-i18n-title="prev">⏮</button><button id="pnext" data-i18n-title="next">⏭</button>
@@ -42,13 +42,13 @@
     <label><span data-i18n="quality">الصيغة</span> <select id="pfile"></select></label>
     <button id="ploop" data-i18n="repeat">تكرار</button>
     <button id="ppip" data-i18n="pip">نافذة عائمة</button>
-    <button id="pbm" data-i18n="bookmark">حفظ</button>
+    <button id="pfav" type="button" aria-pressed="false" aria-label="favorite">♡</button><button id="pbm" data-i18n="bookmark">حفظ</button>
     <button id="pq" data-i18n="addq">+ قائمة</button>
   </div>
   <div id="perr" class="err" hidden></div>
 </div>
 <nav class="tabs">
-  <a href="#/" data-i18n="home">الرئيسية</a><a href="#/explore" data-i18n="explore">استكشاف</a><a href="#/library" data-i18n="library">المكتبة</a><a href="#/settings" data-i18n="settings">الإعدادات</a><a href="#/contact" data-i18n="contact">تواصل</a><a href="#/about" data-i18n="about">حول</a>
+  <a href="#/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">الرئيسية</span></a><a href="#/explore"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="explore">استكشاف</span></a><a href="#/library"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 6l4 1-3 13-4-1z"/></svg><span data-i18n="library">المكتبة</span></a><a href="#/settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span data-i18n="settings">الإعدادات</span></a><a href="#/contact"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span data-i18n="contact">تواصل</span></a><a href="#/about"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="about">حول</span></a>
 </nav>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
