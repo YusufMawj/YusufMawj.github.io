@@ -36,7 +36,7 @@ details{background:var(--card);border:1px solid var(--bd);border-radius:12px;pad
 
 /* iOS / installed-app polish: safe areas, no tap flash, no accidental zoom, app-like scrolling */
 html{-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
-body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(70px + var(--ph,0px) + env(safe-area-inset-bottom))}
 button,.tabs a,.chip,.card{touch-action:manipulation;-webkit-touch-callout:none}
 .top{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
@@ -47,3 +47,23 @@ input,select,textarea{font-size:16px}
 .iosbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;margin:10px auto;max-width:960px;font-size:14px}
 .iosbar button{flex:none}
 @media (display-mode:standalone){.iosbar{display:none}}
+
+/* V2 */
+.card{position:relative}.card .fav{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border-radius:50%;padding:0;background:#000a;color:#fff;border:0;font-size:20px;line-height:1;z-index:1}.card .fav.on,#pfav.on{color:#ff5a5f}
+#pfav{min-width:44px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 6px;font-size:12px;min-height:56px;justify-content:center}
+.tabs a svg{display:block}.tabs a.on{border-top:3px solid var(--ac);padding-top:5px}
+button,.chip,select{min-height:40px}
+.pbar button{min-width:44px;min-height:44px}
+.pctl button,.pctl select{min-height:44px}
+.player.buf #pmedia::after{content:'';position:absolute;inset:0;margin:auto;width:36px;height:36px;border:4px solid #fff5;border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite;pointer-events:none}
+#pmedia{position:relative}@keyframes spin{to{transform:rotate(360deg)}}
+/* real mini player: one row, small video, play/pause + expand + close always reachable */
+.player.mini{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;padding-top:6px;padding-bottom:6px}
+.player.mini #pmedia{grid-column:1;grid-row:1}.player.mini .pbar{grid-column:2;grid-row:1}.player.mini #perr{grid-column:1/-1}
+.player.mini #pmedia video{display:block;width:96px;max-height:54px;height:54px;object-fit:cover;border-radius:8px;pointer-events:auto}
+.player.mini #pmedia img,.player.mini #pmedia audio,.player.mini #pmedia small{display:none}
+.player.mini #pmedia:empty{display:none}
+@media (max-width:640px){.top{gap:6px}.brand b{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.pctl{gap:4px}}
+@media (min-width:900px){.tabs a{flex-direction:row;gap:8px;font-size:14px;min-height:50px}.tabs a.on{border-top:3px solid var(--ac)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
